@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_api_integration_settings,access_pos_api_integration_settings,model_pos_api_integration_settings,base.group_user,1,1,1,1
+access_pos_api_authentication,access_pos_api_authentication,model_pos_api_authentication,base.group_user,1,1,1,1
+access_pos_api_customer_list,access_pos_api_customer_list,model_pos_api_customer_list,base.group_user,1,1,1,1
+access_pos_api_settings,access_pos_api_settings,model_pos_api_settings,base.group_user,1,1,1,1
+access_pos_api_customer_list_filter,access_pos_api_customer_list_filter,model_pos_api_customer_list_filter,base.group_user,1,1,1,1

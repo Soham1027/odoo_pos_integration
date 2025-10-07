@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template for Token Popup -->
+    <template id="token_popup_template" name="Token Input Popup">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="container mt-4">
+                    <h2>Enter Django Token</h2>
+                    <form t-attf-action="/web/dataset/call_button" method="post">
+                        <input type="hidden" name="model" value="django.user.token.wizard"/>
+                        <input type="hidden" name="method" value="action_submit_token"/>
+                        <input type="hidden" name="args" value="[]"/>
+                        
+                        <div class="form-group">
+                            <label for="token">Token:</label>
+                            <input type="text" class="form-control" id="token" name="token" required/>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

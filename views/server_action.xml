@@ -1,0 +1,18 @@
+<odoo>
+    <!-- Server Action that opens popup -->
+    <record id="action_open_token_wizard_server" model="ir.actions.server">
+        <field name="name">Open Token Wizard (Server)</field>
+        <field name="model_id" ref="model_django_user_history"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+action = {
+    'type': 'ir.actions.act_window',
+    'res_model': 'django.token.popup',
+    'view_mode': 'form',
+    'view_id': env.ref('odoo_django_integration.view_django_token_popup_form').id,
+    'target': 'new',
+}
+return action
+        ]]></field>
+    </record>
+</odoo>

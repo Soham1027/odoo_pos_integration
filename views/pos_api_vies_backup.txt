@@ -1,0 +1,745 @@
+
+
+
+ <!-- 2ng -->
+
+
+<!-- 
+
+<odoo>
+    
+    <!-- Actions - Define actions FIRST before views that reference them -->
+    
+    <!-- Action for Customer List Date Range Filter -->
+    <record id="action_pos_api_customer_list_filter" model="ir.actions.act_window">
+        <field name="name">Set Customer List Date Range</field>
+        <field name="res_model">pos.api.customer.list.filter</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+    <!-- Action for POS API Authentication -->
+    <record id="action_pos_api_authentication" model="ir.actions.act_window">
+        <field name="name">POS API Authentication</field>
+        <field name="res_model">pos.api.authentication</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Action for Customer List -->
+    <record id="action_pos_api_customer_list" model="ir.actions.act_window">
+        <field name="name">Loyalty Customers</field>
+        <field name="res_model">pos.api.customer.list</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Action for Go to Page -->
+    <record id="action_pos_api_customer_goto_page" model="ir.actions.act_window">
+        <field name="name">Go to Page</field>
+        <field name="res_model">pos.api.customer.goto.page</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Action for POS API Settings -->
+    <record id="action_pos_api_settings" model="ir.actions.act_window">
+        <field name="name">POS API Settings</field>
+        <field name="res_model">pos.api.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Action for POS API Integration Settings -->
+    <record id="action_pos_api_integration_settings" model="ir.actions.act_window">
+        <field name="name">POS API Integration Settings</field>
+        <field name="res_model">pos.api.integration.settings</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Smart Action for POS API -->
+    <record id="action_pos_api_smart" model="ir.actions.server">
+        <field name="name">POS API Integration</field>
+        <field name="model_id" ref="model_pos_api_integration_settings"/>
+        <field name="state">code</field>
+        <field name="code">action = model.open_pos_api_smart()</field>
+    </record>
+    
+    <!-- Views - Define views AFTER actions -->
+    
+    <!-- Customer List Date Range Filter Form
+    <record id="view_pos_api_customer_list_filter_form" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.filter.form</field>
+        <field name="model">pos.api.customer.list.filter</field>
+        <field name="arch" type="xml">
+            <form string="Customer List Date Range Filter">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><i class="fa fa-filter"/> Customer Data Filters</h1>
+                        <h3>Set date range and pagination options for Loyalty Customers</h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Quick Date Range Selection">
+                            <field name="date_range_preset" widget="radio"/>
+                        </group>
+                        <group string="Display Options">
+                            <field name="per_page"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Date Range">
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                    </group>
+                    
+                  
+                    <div class="alert alert-info" role="alert">
+                        <h4><i class="fa fa-info-circle"/> Selected Range Information</h4>
+                        <p>
+                            <strong>Date Range:</strong> 
+                            <field name="start_date" readonly="1" widget="date"/> to 
+                            <field name="end_date" readonly="1" widget="date"/>
+                        </p>
+                        <p>
+                            <strong>Records per Page:</strong> <field name="per_page" readonly="1"/>
+                        </p>
+                        <p>
+                            <em>This will fetch customer loyalty data from the Limerr POS API for the selected date range.</em>
+                        </p>
+                    </div>
+                    
+                  
+                    <div class="alert alert-warning" role="alert">
+                        <h4><i class="fa fa-exclamation-triangle"/> API Requirements</h4>
+                        <ul>
+                            <li>Ensure you are authenticated with the POS API</li>
+                            <li>End date cannot be in the future</li>
+                            <li>API will return customers based on the specified date range</li>
+                        </ul>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="apply_filters" 
+                            string="Get Customers" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record> -->
+
+      <!-- Updated Customer List Date Range Filter Form with more pagination options -->
+    <record id="view_pos_api_customer_list_filter_form" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.filter.form</field>
+        <field name="model">pos.api.customer.list.filter</field>
+        <field name="arch" type="xml">
+            <form string="Customer List Date Range Filter">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><i class="fa fa-filter"/> Customer Data Filters</h1>
+                        <h3>Set date range and pagination options for Loyalty Customers</h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Quick Date Range Selection">
+                            <field name="date_range_preset" widget="radio"/>
+                        </group>
+                        <group string="Display Options">
+                            <field name="per_page" widget="selection"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Custom Date Range">
+                            <field name="start_date" invisible="date_range_preset != 'custom'"/>
+                            <field name="end_date" invisible="date_range_preset != 'custom'"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Display selected range info -->
+                    <div class="alert alert-info" role="alert">
+                        <h4><i class="fa fa-info-circle"/> Filter Summary</h4>
+                        <p>
+                            <strong>Date Range:</strong> 
+                            <span invisible="date_range_preset == 'all'">
+                                <field name="start_date" readonly="1" widget="date"/> to 
+                                <field name="end_date" readonly="1" widget="date"/>
+                            </span>
+                            <span invisible="date_range_preset != 'all'">All Records (No Date Filter)</span>
+                        </p>
+                        <p>
+                            <strong>Records per Page:</strong> <field name="per_page" readonly="1"/>
+                        </p>
+                        <p>
+                            <em>This will fetch customer loyalty data from the Limerr POS API with proper pagination support.</em>
+                        </p>
+                    </div>
+                    
+                    <!-- API Requirements Info -->
+                    <div class="alert alert-success" role="alert">
+                        <h4><i class="fa fa-check-circle"/> Pagination Features</h4>
+                        <ul>
+                            <li><strong>Smart Pagination:</strong> Navigate between pages easily</li>
+                            <li><strong>Page Jump:</strong> Go directly to any page number</li>
+                            <li><strong>Load All:</strong> Option to load all records at once</li>
+                            <li><strong>Flexible Page Size:</strong> Choose how many records per page</li>
+                        </ul>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="apply_filters" 
+                            string="Apply Filters &amp; Get Customers" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- POS API Authentication Form View -->
+    <record id="view_pos_api_authentication_form" model="ir.ui.view">
+        <field name="name">pos.api.authentication.form</field>
+        <field name="model">pos.api.authentication</field>
+        <field name="arch" type="xml">
+            <form string="POS API Authentication">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><i class="fa fa-plug"/> POS API Authentication</h1>
+                        <h3>Connect to Limerr POS API</h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Store Details">
+                            <field name="company_name" placeholder="Enter your company name..." required="1"/>
+                            <field name="branch_name" string="POS/Store Name" required="1"/>
+                        </group>
+                        <group string="Authentication">
+                            <field name="api_token" placeholder="Enter your API token..." required="1" password="True"/>
+                            <field name="api_url"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Information Section -->
+                    <div class="alert alert-info" role="alert">
+                        <h4><i class="fa fa-info-circle"/> How it Works:</h4>
+                        <ol>
+                            <li><strong>Authentication:</strong> Your API token will be validated with the Limerr POS system</li>
+                            <li><strong>Redirect:</strong> After successful authentication, you'll be redirected to the Loyalty Customers list</li>
+                            <li><strong>Date Range:</strong> Use the "Set Date Range" button in the customer list to filter data by date</li>
+                        </ol>
+                    </div>
+                    
+                    <!-- Security Information -->
+                    <div class="alert alert-warning" role="alert">
+                        <h4><i class="fa fa-shield"/> Security Requirements:</h4>
+                        <ul>
+                            <li>Ensure your API token is correct and has proper permissions</li>
+                            <li>Verify company name and POS/Store name match exactly with Limerr system</li>
+                            <li>Token will be securely stored for future API calls</li>
+                        </ul>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="authenticate_pos_api" 
+                            string="Authenticate &amp; Connect" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button name="test_api_connection" 
+                            string="Test Connection" 
+                            type="object" 
+                            class="btn-info"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- POS API Customer List Form View - Updated with new fields -->
+    <record id="view_pos_api_customer_list_form" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.form</field>
+        <field name="model">pos.api.customer.list</field>
+        <field name="arch" type="xml">
+            <form string="Customer Details" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="full_name" readonly="1"/></h1>
+                        <h3 class="text-muted">Customer ID: <field name="customer_id" readonly="1"/></h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Personal Information">
+                            <field name="name" string="First Name" readonly="1"/>
+                            <field name="lname" string="Last Name" readonly="1"/>
+                            <field name="email" readonly="1"/>
+                            <field name="phone" readonly="1"/>
+                        </group>
+                        <group string="Account Information">
+                            <field name="customer_id" readonly="1"/>
+                            <field name="created_at" readonly="1"/>
+                            <field name="profile_photo_url" readonly="1" string="Profile Photo URL" widget="url"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+   
+    <!-- <record id="view_pos_api_customer_list_list" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.list</field>
+        <field name="model">pos.api.customer.list</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Customers" create="false" edit="false" delete="false">
+                <header>
+                    <button name="%(action_pos_api_customer_list_filter)d" 
+                            string="Set Date Range &amp; Filters" 
+                            type="action" 
+                            class="btn-primary"
+                            icon="fa-calendar"/>
+                    <button name="refresh_customers" 
+                            string="Refresh" 
+                            type="object" 
+                            class="btn-secondary"
+                            icon="fa-refresh"/>
+                </header>
+                
+               
+                <field name="customer_id" string="ID"/>
+                <field name="profile_photo_url" string="Photo URL" widget="url"/>
+                <field name="full_name" string="Full Name"/>
+                <field name="name" string="First Name"/>
+                <field name="lname" string="Last Name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="created_at" string="Created Date"/>
+            </list>
+        </field>
+    </record> -->
+
+    
+    <record id="view_pos_api_integration_settings_list" model="ir.ui.view">
+        <field name="name">pos.api.integration.settings.list</field>
+        <field name="model">pos.api.integration.settings</field>
+        <field name="arch" type="xml">
+            <list string="POS API Integration Settings" create="false" edit="false" delete="true" default_order="last_successful_auth desc">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="branch_name" string="POS/Store Name"/>
+                <field name="auth_status" 
+                    decoration-success="auth_status == 'authenticated'" 
+                    decoration-danger="auth_status == 'not_authenticated'"/>
+                <field name="last_auth_attempt"/>
+                <field name="last_successful_auth"/>
+            </list>
+        </field>
+    </record>
+
+
+     <!-- <record id="view_pos_api_customer_list_list" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.list</field>
+        <field name="model">pos.api.customer.list</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Customers" create="false" edit="false" delete="false">
+                <header>
+                   
+                    <button name="%(action_pos_api_customer_list_filter)d" 
+                            string="Set Date Range &amp; Filters" 
+                            type="action" 
+                            class="btn-primary"
+                            icon="fa-calendar"/>
+                    <button name="refresh_customers" 
+                            string="Refresh" 
+                            type="object" 
+                            class="btn-secondary"
+                            icon="fa-refresh"/>
+                    <button name="get_all_customers" 
+                            string="Load All Data" 
+                            type="object" 
+                            class="btn-warning"
+                            icon="fa-download"
+                            confirm="This will load all customer records. Continue?"/>
+                    
+                    <separator/>
+                    
+                   
+                    <button name="first_page" 
+                            string="First" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-double-left"
+                            invisible="context.get('has_previous') != True"/>
+                    <button name="previous_page" 
+                            string="Previous" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-left"
+                            invisible="context.get('has_previous') != True"/>
+                    
+                   
+                    <span class="navbar-text">
+                        <strong>Pagination Controls Available</strong>
+                    </span>
+                    
+                    <button name="go_to_page" 
+                            string="Go to Page..." 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-list-ol"/>
+                    <button name="next_page" 
+                            string="Next" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-right"
+                            invisible="context.get('has_next') != True"/>
+                    <button name="last_page" 
+                            string="Last" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-double-right"
+                            invisible="context.get('has_next') != True"/>
+                </header>
+                
+                
+                <field name="customer_id" string="ID"/>
+                <field name="profile_photo_url" string="Photo URL" widget="url"/>
+                <field name="full_name" string="Full Name"/>
+                <field name="name" string="First Name"/>
+                <field name="lname" string="Last Name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="created_at" string="Created Date"/>
+            </list>
+        </field>
+    </record> -->
+    <record id="view_pos_api_customer_list_list" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.list</field>
+        <field name="model">pos.api.customer.list</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Customers" create="false" edit="false" delete="false">
+                <header>
+                   
+                    <button name="%(action_pos_api_customer_list_filter)d" 
+                            string="Set Date Range &amp; Filters" 
+                            type="action" 
+                            class="btn-primary"
+                            icon="fa-calendar"/>
+                    <button name="refresh_customers" 
+                            string="Refresh" 
+                            type="object" 
+                            class="btn-secondary"
+                            icon="fa-refresh"/>
+                    <button name="get_all_customers" 
+                            string="Load All Data" 
+                            type="object" 
+                            class="btn-warning"
+                            icon="fa-download"
+                            confirm="This will load all customer records. Continue?"/>
+                    
+                    <separator/>
+                    
+                    
+                    <button name="first_page" 
+                            string="First" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-double-left"
+                            invisible="context.get('has_previous') != True"/>
+                    <button name="previous_page" 
+                            string="Previous" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-left"
+                            invisible="context.get('has_previous') != True"/>
+                    
+                    <button name="go_to_page" 
+                            string="Go to Page..." 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-list-ol"/>
+                    
+                    <button name="next_page" 
+                            string="Next" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-right"
+                            invisible="context.get('has_next') != True"/>
+                    <button name="last_page" 
+                            string="Last" 
+                            type="object" 
+                            class="btn-info"
+                            icon="fa-angle-double-right"
+                            invisible="context.get('has_next') != True"/>
+                </header>
+                
+               
+                <field name="customer_id" string="ID"/>
+                <field name="full_name" string="Full Name"/>
+                <field name="name" string="First Name"/>
+                <field name="lname" string="Last Name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="created_at" string="Created Date"/>
+                <field name="pagination_summary" string="Page Info"/>
+                <field name="profile_photo_url" string="Photo URL" widget="url"/>
+            </list>
+        </field>
+    </record>
+
+
+    
+     <record id="view_pos_api_customer_goto_page_form" model="ir.ui.view">
+        <field name="name">pos.api.customer.goto.page.form</field>
+        <field name="model">pos.api.customer.goto.page</field>
+        <field name="arch" type="xml">
+            <form string="Go to Page">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><i class="fa fa-list-ol"/> Go to Page</h1>
+                        <h3>Navigate to a specific page</h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Page Navigation">
+                            <field name="page_number" required="1"/>
+                        </group>
+                    </group>
+                    
+                    
+                    <div class="alert alert-info" role="alert">
+                        <h4><i class="fa fa-info-circle"/> Navigation Help</h4>
+                        <p>
+                            Enter the page number you want to navigate to. The page number will be validated when you click "Go to Page".
+                        </p>
+                        <p>
+                            <em>Valid page numbers range from 1 to the total number of pages available.</em>
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="go_to_page_action" 
+                            string="Go to Page" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="view_pos_api_integration_settings_form" model="ir.ui.view">
+        <field name="name">pos.api.integration.settings.form</field>
+        <field name="model">pos.api.integration.settings</field>
+        <field name="arch" type="xml">
+            <form string="POS API Integration Settings" create="false" edit="false">
+                <header>
+                    <div class="oe_button_box">
+                        <button string="Authenticated" 
+                                class="oe_stat_button" 
+                                icon="fa-check-circle" 
+                                invisible="auth_status != 'authenticated'"
+                                style="color: green;"/>
+                        <button string="Not Authenticated" 
+                                class="oe_stat_button" 
+                                icon="fa-times-circle" 
+                                invisible="auth_status == 'authenticated'"
+                                style="color: red;"/>
+                    </div>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Store Information">
+                            <field name="company_name" readonly="1"/>
+                            <field name="branch_name" readonly="1" string="POS/Store Name"/>
+                            <field name="auth_status" readonly="1" widget="badge"/>
+                        </group>
+                        <group string="Authentication History">
+                            <field name="last_auth_attempt" readonly="1"/>
+                            <field name="last_successful_auth" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                  
+                    <notebook>
+                        <page string="Authentication Response" name="auth_response">
+                            <group>
+                                <field name="auth_response" readonly="1" widget="text" string="API Response"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    
+    <record id="view_pos_api_customer_list_search" model="ir.ui.view">
+        <field name="name">pos.api.customer.list.search</field>
+        <field name="model">pos.api.customer.list</field>
+        <field name="arch" type="xml">
+            <search string="Search Customers">
+                <field name="full_name" filter_domain="[('full_name','ilike',self)]"/>
+                <field name="name" filter_domain="[('name','ilike',self)]" string="First Name"/>
+                <field name="lname" filter_domain="[('lname','ilike',self)]" string="Last Name"/>
+                <field name="email" filter_domain="[('email','ilike',self)]"/>
+                <field name="phone" filter_domain="[('phone','ilike',self)]"/>
+                <field name="customer_id" filter_domain="[('customer_id','=',self)]"/>
+                
+                <separator/>
+                
+                <filter string="Has Email" name="has_email" 
+                        domain="[('email','!=','')]"/>
+                <filter string="Has Phone" name="has_phone" 
+                        domain="[('phone','!=','')]"/>
+                <filter string="Has Last Name" name="has_lname" 
+                        domain="[('lname','!=','')]"/>
+                <filter string="Created Today" name="created_today" 
+                        domain="[('created_at','&gt;=',(context_today().strftime('%Y-%m-%d')))]"/>
+                <filter string="Created This Week" name="created_this_week" 
+                        domain="[('created_at','&gt;=',(context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Created This Month" name="created_this_month" 
+                        domain="[('created_at','&gt;=',(context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                        
+                <separator/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="By Creation Date" name="group_by_created_date" 
+                            domain="[]" context="{'group_by': 'created_at:day'}"/>
+                    <filter string="By Email Domain" name="group_by_email_domain" 
+                            domain="[]" context="{'group_by': 'email'}"/>
+                    <filter string="By First Name" name="group_by_name" 
+                            domain="[]" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    
+    <record id="view_pos_api_settings_form" model="ir.ui.view">
+        <field name="name">pos.api.settings.form</field>
+        <field name="model">pos.api.settings</field>
+        <field name="arch" type="xml">
+            <form string="POS API Settings">
+                <header>
+                    <div class="oe_button_box">
+                        <button string="Connected" 
+                                class="oe_stat_button" 
+                                icon="fa-check-circle" 
+                                invisible="auth_status != 'authenticated'"
+                                style="color: green;"/>
+                        <button string="Not Connected" 
+                                class="oe_stat_button" 
+                                icon="fa-times-circle" 
+                                invisible="auth_status == 'authenticated'"
+                                style="color: orange;"/>
+                    </div>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><i class="fa fa-cogs"/> POS API Settings</h1>
+                        <h3>Manage API Token &amp; Connection Settings</h3>
+                    </div>
+                    
+                    <group>
+                        <group string="Store Information">
+                            <field name="company_name" required="1"/>
+                            <field name="branch_name" required="1" string="POS/Store Name"/>
+                            <field name="auth_status" readonly="1" widget="badge"/>
+                        </group>
+                        <group string="Authentication Details">
+                            <field name="api_token" required="1" password="True" placeholder="Enter/Update your API token"/>
+                            <field name="last_auth_attempt" readonly="1"/>
+                            <field name="last_successful_auth" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="API Configuration">
+                            <field name="api_url"/>
+                        </group>
+                    </group>
+                    
+                   
+                    <div class="alert alert-success" role="alert" 
+                        invisible="auth_status != 'authenticated'">
+                        <h4><i class="fa fa-check-circle"/> Connected Successfully!</h4>
+                        <p>You can update your settings and token. After updating, you'll be redirected to customer list.</p>
+                        <p><strong>Company:</strong> <field name="company_name" readonly="1"/></p>
+                        <p><strong>POS/Store:</strong> <field name="branch_name" readonly="1"/></p>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" 
+                        invisible="auth_status == 'authenticated'">
+                        <h4><i class="fa fa-exclamation-triangle"/> Not Connected</h4>
+                        <p>Please provide valid credentials to authenticate. After successful authentication, you can access customer data from the customer list.</p>
+                    </div>
+                    
+                
+                    <div class="alert alert-info" role="alert">
+                        <h4><i class="fa fa-lightbulb-o"/> Instructions:</h4>
+                        <ul>
+                            <li><strong>Update Token:</strong> Change your API token if needed</li>
+                            <li><strong>Apply Changes:</strong> Click "Update Authentication" to save and test connection</li>
+                            <li><strong>Date Range:</strong> Use the customer list's date range filters to filter data by date</li>
+                        </ul>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="update_authentication" 
+                            string="Update Authentication" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button name="test_authentication" 
+                            string="Test Current Authentication" 
+                            type="object" 
+                            class="btn-info"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+  
+    <record id="view_pos_api_integration_settings_search" model="ir.ui.view">
+        <field name="name">pos.api.integration.settings.search</field>
+        <field name="model">pos.api.integration.settings</field>
+        <field name="arch" type="xml">
+            <search string="Search POS API Settings">
+                <field name="company_name" filter_domain="[('company_name','ilike',self)]"/>
+                <field name="branch_name" filter_domain="[('branch_name','ilike',self)]" string="POS/Store Name"/>
+                
+                <separator/>
+                
+                <filter string="Authenticated" name="authenticated" 
+                        domain="[('auth_status','=','authenticated')]"/>
+                <filter string="Not Authenticated" name="not_authenticated" 
+                        domain="[('auth_status','=','not_authenticated')]"/>
+               
+                <separator/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="By Company" name="group_company" 
+                            domain="[]" context="{'group_by':'company_name'}"/>
+                    <filter string="By POS/Store" name="group_branch" 
+                            domain="[]" context="{'group_by':'branch_name'}"/>
+                    <filter string="By Auth Status" name="group_auth_status" 
+                            domain="[]" context="{'group_by':'auth_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo> -->
+

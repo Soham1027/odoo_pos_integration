@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard View -->
+    <record id="view_django_user_history_wizard_form" model="ir.ui.view">
+        <field name="name">django.user.history.wizard.form</field>
+        <field name="model">django.user.history.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Fetch Django User History">
+                <sheet>
+                    <group>
+                        <group string="Authentication">
+                            <field name="token" placeholder="Enter your Django API token here" class="mb-3"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Fetch" type="object"
+                            name="action_fetch_user_history"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_django_user_history_wizard" model="ir.actions.act_window">
+        <field name="name">Fetch Django User History</field>
+        <field name="res_model">django.user.history.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

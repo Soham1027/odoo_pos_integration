@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- <?xml version="1.0" encoding="utf-8"?> -->
+<!-- <odoo>
+    
+  
+    <menuitem id="menu_django_integration_root" 
+              name="Django Integration" 
+              parent="point_of_sale.menu_point_root"
+              sequence="60"
+              groups="point_of_sale.group_pos_manager"/>
+
+   
+    <menuitem id="menu_django_users_smart" 
+              name="Django Users" 
+              parent="menu_django_integration_root"
+              action="action_django_users_smart"
+              sequence="10"
+              groups="point_of_sale.group_pos_manager"/>
+
+   
+    <menuitem id="menu_django_token_search" 
+              name="Search New Token" 
+              parent="menu_django_integration_root"
+              action="action_django_token_search"
+              sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
+
+</odoo> -->
+
+
+
+
+
+<!-- hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh -->
+<!-- <odoo>
+    
+  
+    <menuitem id="menu_pos_api_integration_root" 
+              name="POS API Integration" 
+              sequence="65"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_api_smart" 
+              name="POS API Status" 
+              parent="menu_pos_api_integration_root"
+              action="action_pos_api_smart"
+              sequence="10"
+              groups="point_of_sale.group_pos_manager"/>
+
+   
+    <menuitem id="menu_pos_api_authentication" 
+              name="Authenticate" 
+              parent="menu_pos_api_integration_root"
+              action="action_pos_api_authentication"
+              sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
+
+    
+    <menuitem id="menu_pos_api_settings" 
+              name="Settings" 
+              parent="menu_pos_api_integration_root"
+              action="action_pos_api_settings"
+              sequence="30"
+              groups="point_of_sale.group_pos_manager"/>
+
+  
+    <menuitem id="menu_pos_api_integration_settings" 
+              name="Integration History" 
+              parent="menu_pos_api_integration_root"
+              action="action_pos_api_integration_settings"
+              sequence="40"
+              groups="point_of_sale.group_pos_manager"/>
+
+</odoo> -->
+
+
+
+<!-- with list -->
+<odoo>
+    <!-- Create a separate root menu for POS API Integration at the same level as Configuration -->
+    <menuitem id="menu_pos_api_root"
+              name="POS API Integration"
+              parent="point_of_sale.menu_point_root"
+              sequence="99"
+              groups="point_of_sale.group_pos_manager"/>
+              
+    <!-- Sub-menu for Authentication/Connection -->
+    <menuitem id="menu_pos_api_connect"
+              name="Connect to API"
+              parent="menu_pos_api_root"
+              action="action_pos_api_smart"
+              sequence="10"
+              groups="point_of_sale.group_pos_manager"/>
+              
+    <!-- Sub-menu for Settings -->
+    <menuitem id="menu_pos_api_settings"
+              name="API Settings"
+              parent="menu_pos_api_root"
+              action="action_pos_api_integration_settings"
+              sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
+        
+  
+   
+</odoo>
